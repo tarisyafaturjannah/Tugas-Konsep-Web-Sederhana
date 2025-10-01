@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>GrabFood Clone</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>🍔 GrabFood Mini Clone</h1>
+
+    <div class="grid" id="menu">
+      <!-- menu makanan -->
+    </div>
+  </div>
+
+  <div class="cart" id="cart">
+    <strong id="cartInfo">Keranjang kosong</strong>
+    <button id="checkoutBtn">Checkout</button>
+  </div>
+
+  <script>
+    const menu = [
+  {name:"Nasi Goreng Spesial", price:25000, img:"nasgor.jpg"},
+  {name:"Ayam Geprek", price:20000, img:"geprek.jpg"},
+  {name:"Mie Ayam Bakso", price:18000, img:"mie.jpg"},
+  {name:"Es Teh Manis", price:8000, img:"esteh.jpg"}
+];
+
+
+    const menuEl = document.getElementById("menu");
+    const cartInfo = document.getElementById("cartInfo");
+    const checkoutBtn = document.getElementById("checkoutBtn");
+
+    let cart = [];
+
+    function renderMenu(){
+      menu.forEach((item, idx) => {
+        const card = document.createElement("div");
+        card.className="card";
+        card.innerHTML = `
+          <img src="${item.img}" alt="${item.name}">
+          <h3>${item.name}</h3>
+          <p class="price">Rp ${item.price.toLocaleString()}</p>
+          <button class="add">+ Tambah</button>
+        `;
+        card.querySelector("button").onclick = () => addToCart(idx);
+        menuEl.appendChild(card);
+      });
+    }
+
+    function addToCart(idx){
+      cart.push(menu[idx]);
+      updateCart();
+    }
+
+    function updateCart(){
+      if(cart.length === 0){
+        cartInfo.textContent = "Keranjang kosong";
+      } else {
+        let total = cart.reduce((sum, item)=> sum+item.price, 0);
+        cartInfo.textContent = cart.length+" item • Total Rp "+total.toLocaleString();
+      }
+    }
+
+    checkoutBtn.onclick = () => {
+      if(cart.length === 0){
+        alert("Keranjang masih kosong!");
+      } else {
+        alert("Pesanan berhasil! Total Rp "+cart.reduce((s,i)=>s+i.price,0).toLocaleString());
+        cart = [];
+        updateCart();
+      }
+    }
+
+    renderMenu();
+    updateCart();
+  </script>
+</body>
+</html>
